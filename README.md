@@ -51,6 +51,12 @@ python3 scripts/scan.py draft.md          # or: pbpaste | python3 scripts/scan.p
 
 It prints hits per 100 words by category and the line of each one. It only catches word- and punctuation-level patterns; structural tells need a read against `references/patterns.md`. Treat hits as places to look, not verdicts.
 
+## Feedback
+
+[Rate a result](https://docs.google.com/forms/d/e/1FAIpQLSdyuSR6CxbQHNNjDwCQUAWkmzMAFXRJRdbpwfIbPNRP1ED6rg/viewform). It's anonymous and takes under a minute. The skill offers a pre-filled version of this link after rewrites and reviews, and when you push back on its work. It never includes your text.
+
+If you fork the skill, run `feedback/create_feedback_form.gs` in [Google Apps Script](https://script.google.com) to make your own form. Then replace the form URL and `entry.` IDs in the Feedback section of `SKILL.md`.
+
 ## Files
 
 | File | What it is |
@@ -58,6 +64,7 @@ It prints hits per 100 words by category and the line of each one. It only catch
 | `SKILL.md` | The core test, modes, workflow with a self-check step, before/after examples, quick reference, and over-correction warnings |
 | `references/patterns.md` | Full catalogue adapted from the Wikipedia guide |
 | `scripts/scan.py` | Regex scanner (Python 3, no dependencies) |
+| `feedback/create_feedback_form.gs` | Apps Script that builds the feedback form and its responses Sheet |
 
 ## Licence and attribution
 

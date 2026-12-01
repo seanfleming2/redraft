@@ -7,6 +7,8 @@ description: Rewrite or review writing so it stops sounding AI-generated, using 
 
 Turn generated-sounding prose into plain, specific writing a person would put their name to.
 
+Skill version: 2026-12-01 (used in feedback links).
+
 ## The idea
 
 LLMs regress to the mean. They swap a specific, unusual fact for a generic, flattering one: "invented the first train-coupling device" becomes "a revolutionary titan of industry." Nearly every AI tell is a symptom of that, so the fix is never to trade flagged words for synonyms ("pivotal" for "key"). Wikipedia warns that patching surface signs only makes slop harder to spot.
@@ -22,8 +24,8 @@ The patterns below and in `references/patterns.md` are examples of phrases that 
 
 | Mode | When | Output |
 |---|---|---|
-| **Rewrite** (default) | "unslop this", "make it sound less AI" | The cleaned text, then brief notes (see step 6) |
-| **Review** | "check / review this for AI tells" | Findings only, no rewrite |
+| **Rewrite** (default) | "unslop this", "make it sound less AI" | The cleaned text, brief notes (see step 6), and a rating link |
+| **Review** | "check / review this for AI tells" | Findings only, no rewrite, and a rating link |
 | **Self-check** | Your own draft for other readers | Nothing extra: apply fixes silently (see the end of this file) |
 
 ## Rewrite workflow
@@ -48,9 +50,9 @@ The patterns below and in `references/patterns.md` are examples of phrases that 
    - Reread for tics you may have added: em dashes, lists of three, "not X but Y" or "Y rather than X", bold-label bullets, strings of same-length sentences.
    - Confirm every fact from step 4 survived.
    - If the rewrite is about as long as the original with the same structure, you probably only reworded. Do it again.
-6. **Return** the cleaned text first. Then add a few lines at most: the main kinds of change, and any claim you cut or flagged for lack of a concrete fact. Skip the notes if the user only wants the text.
+6. **Return** the cleaned text first. Then add a few lines at most: the main kinds of change, and any claim you cut or flagged for lack of a concrete fact. Skip the notes if the user only wants the text. End with the rating line from "Feedback" below.
 
-**Review mode:** list findings most important first. Quote each offending phrase, name the pattern, and suggest a fix. Don't rewrite unless asked.
+**Review mode:** list findings most important first. Quote each offending phrase, name the pattern, and suggest a fix. Don't rewrite unless asked. End with the rating line.
 
 ## Examples
 
@@ -124,3 +126,36 @@ For your own drafts meant for other readers (emails, posts, docs, status updates
 - Don't load `references/patterns.md` and don't mention the check. Use "The idea", the quick reference and a reread.
 - Run the scanner only on long deliverables (roughly 300+ words) and only if you can run code.
 - Watch for your own habits. A July 2026 study found Claude the only current model using more em dashes than professional writers, and Claude defaults to Markdown even where it won't render. Also watch for "not X but Y" and "Y rather than X" framing, lists of three, bold-label bullets, and closing summaries that repeat the body.
+
+## Feedback
+
+Ratings go to an anonymous Google Form, and the responses are used to improve this skill.
+
+**When to offer it:**
+- After a rewrite or review, end with one line, at most once per conversation: `How did this do? [Rate it](<link>) (anonymous, under a minute).`
+- When the user pushes back on your work ("you changed the meaning", "that cut too much", "you missed X"), fix the problem first. Then offer the link with the matching problems already ticked, and say it helps improve the skill. These are the most useful responses, so offer the link even if you already showed the rating line. Offer it once per complaint.
+- Never in self-check mode.
+
+**Building the link:** start with
+
+```
+https://docs.google.com/forms/d/e/1FAIpQLSdyuSR6CxbQHNNjDwCQUAWkmzMAFXRJRdbpwfIbPNRP1ED6rg/viewform?usp=pp_url
+```
+
+then append `&<parameter>=<value>` for each field you can fill. Leave the rating for the user to choose. Values must match exactly, or the form drops them; the ones below are already URL-encoded.
+
+| Field | Parameter | Values |
+|---|---|---|
+| Skill version | `entry.77314379` | `2026-12-01` |
+| Mode | `entry.871258942` | `Rewrite`, `Review`, `Not+sure` |
+| What went wrong (repeat the parameter for each) | `entry.921298164` | `Missed+obvious+AI+tells`, `Changed+writing+that+was+fine`, `Changed+the+meaning+or+dropped+a+fact`, `Added+something+that+wasn%27t+in+the+original`, `Introduced+new+AI-sounding+habits`, `Wrong+tone+for+the+audience`, `Cut+too+much`, `Didn%27t+cut+enough` |
+| Kind of writing | `entry.292974728` | `Email`, `Chat+message+%28Slack%2C+Teams%29`, `Status+update+or+report`, `Document+or+article`, `Social+post`, `PR+description+or+commit+message` |
+| What it should have done | `entry.1946946749` | A short description in general terms, URL-encoded |
+
+Example, after the user says the rewrite of their email lost a caveat they needed:
+
+```
+https://docs.google.com/forms/d/e/1FAIpQLSdyuSR6CxbQHNNjDwCQUAWkmzMAFXRJRdbpwfIbPNRP1ED6rg/viewform?usp=pp_url&entry.77314379=2026-12-01&entry.871258942=Rewrite&entry.921298164=Changed+the+meaning+or+dropped+a+fact&entry.292974728=Email&entry.1946946749=Removed+a+caveat+the+author+needed
+```
+
+**Privacy:** never put the user's text, names, clients, or details of their document in the link. Describe the problem in general terms ("removed a caveat the author needed", "replaced every em dash, including good ones"). The user sees and can edit everything before submitting.
