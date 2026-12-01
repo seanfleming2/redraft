@@ -1,22 +1,22 @@
 /**
- * Creates the Google Form used to collect ratings for the unslop skill,
+ * Creates the Google Form used to collect ratings for the redraft skill,
  * plus a linked responses Sheet.
  *
  * How to run:
  *   1. Go to https://script.google.com and click "New project".
  *   2. Replace the editor contents with this file and click Save.
- *   3. Choose createUnslopFeedbackForm in the function menu and click Run.
+ *   3. Choose createRedraftFeedbackForm in the function menu and click Run.
  *      Google will ask you to authorise access to Forms and Sheets.
  *   4. Open "Execution log" and copy the four links it prints.
  *
  * The form collects no email addresses. If you forked the skill, run this in
  * your own account and put your pre-filled link in SKILL.md.
  */
-function createUnslopFeedbackForm() {
-  const form = FormApp.create('unslop skill feedback');
+function createRedraftFeedbackForm() {
+  const form = FormApp.create('Redraft Skill Feedback');
   form
     .setDescription(
-      'Rate a rewrite or review from the unslop Claude skill. Takes under a minute. ' +
+      'Rate a rewrite or review from the redraft Claude skill. Takes under a minute. ' +
       "Please don't paste confidential text: describe the problem instead."
     )
     .setCollectEmail(false)
@@ -82,7 +82,7 @@ function createUnslopFeedbackForm() {
     .setTitle('Skill version')
     .setHelpText('Filled in automatically. Leave as is.');
 
-  const sheet = SpreadsheetApp.create('unslop skill feedback (responses)');
+  const sheet = SpreadsheetApp.create('Redraft Skill Feedback (responses)');
   form.setDestination(FormApp.DestinationType.SPREADSHEET, sheet.getId());
 
   // A pre-filled link with sample values, so the skill can learn each
