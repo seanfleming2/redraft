@@ -38,6 +38,11 @@ Or clone it into a project's `.claude/skills/unslop` to share it with that repo.
 
 Ask in plain words: "unslop this", "de-AI this draft", "make this sound less like ChatGPT", or "review this for AI tells". In Claude Code you can also type `/unslop`.
 
+It has three modes:
+- **Rewrite** (default) returns the cleaned text plus brief notes on what changed and which claims need a real fact.
+- **Review** lists the problems with suggested fixes and leaves the text alone.
+- **Self-check** runs quietly on Claude's own longer drafts for other readers, without loading the full catalogue.
+
 The scanner works on its own too:
 
 ```bash
@@ -50,7 +55,7 @@ It prints hits per 100 words by category and the line of each one. It only catch
 
 | File | What it is |
 |---|---|
-| `SKILL.md` | Workflow, cheat sheet of tell → fix, and over-correction warnings |
+| `SKILL.md` | The core test, modes, workflow with a self-check step, before/after examples, quick reference, and over-correction warnings |
 | `references/patterns.md` | Full catalogue adapted from the Wikipedia guide |
 | `scripts/scan.py` | Regex scanner (Python 3, no dependencies) |
 

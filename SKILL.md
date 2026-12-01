@@ -1,78 +1,126 @@
 ---
 name: unslop
-description: Rewrite text so it stops reading as AI-generated ("slop"). Finds and fixes the tells catalogued in Wikipedia's "Signs of AI writing" field guide: inflated significance, AI vocabulary (delve, tapestry, testament, underscore, pivotal…), negative parallelisms ("not just X, but Y"), rule-of-three padding, "-ing" tail analysis, vague attribution, hedging disclaimers, chatbot chatter, Markdown/bold/emoji overuse, em-dash habits, title-case headings, canned conclusions. Use when the user says "unslop", "de-AI", "make this sound less like ChatGPT/AI", "humanise this", "remove the AI tells", "tighten this up so it doesn't sound generated", or asks to review a draft, email, doc, post, or update for AI-sounding writing. Also use on your own drafts before handing over prose that other people will read.
+description: Rewrite or review writing so it stops sounding AI-generated, using the tells catalogued in Wikipedia's "Signs of AI writing" guide. Use when the user says "unslop", "de-AI", "humanise/humanize this", "make this sound less like ChatGPT/AI", "remove the AI tells", or asks to review a draft, email, doc, post or update for AI-sounding writing. Also apply it silently and lightly to your own longer drafts meant for other people (emails, posts, docs, status updates).
 ---
 
 # Unslop
 
-Turn generated-sounding prose into plain, specific writing a person would sign their name to.
+Turn generated-sounding prose into plain, specific writing a person would put their name to.
 
-The source is Wikipedia's field guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and its Style and Markup subpages. The full catalogue, adapted for general writing, is in `references/patterns.md` (next to this file). Read it the first time you use this skill in a session.
+## The idea
 
-## The one idea behind all of it
+LLMs regress to the mean. They swap a specific, unusual fact for a generic, flattering one: "invented the first train-coupling device" becomes "a revolutionary titan of industry." Nearly every AI tell is a symptom of that, so the fix is never to trade flagged words for synonyms ("pivotal" for "key"). Wikipedia warns that patching surface signs only makes slop harder to spot.
 
-LLMs regress to the mean. They swap a specific, unusual fact for a generic, flattering one: "invented the first train-coupling device" becomes "a revolutionary titan of industry." Almost every tell below is a symptom of that.
+For each phrase, ask: **does this tell the reader anything?**
+- If it does, say it plainly and concretely: the actual fact, number, name, or example.
+- If it doesn't, cut it.
+- Never invent a fact to fill the gap. Use only what's in the text or what the user gives you. When you cut a claim for lack of substance, tell the author so they can supply the real fact.
 
-So the fix is not swapping banned words for synonyms. Wikipedia warns that patching surface signs only makes slop harder to spot. The fix is:
+The patterns below and in `references/patterns.md` are examples of phrases that usually fail that test, not a blacklist. An unlisted phrase can be filler, and a listed word can be the right one ("a crucial bug fix" may be literally true).
 
-1. **Say the concrete thing.** Replace the vague claim with the actual fact, number, name, or example.
-2. **If there is no concrete thing, cut the sentence.** Don't invent specifics to fill the gap. Never add facts that weren't in the source text or supplied by the user.
+## Three modes
 
-## Workflow
+| Mode | When | Output |
+|---|---|---|
+| **Rewrite** (default) | "unslop this", "make it sound less AI" | The cleaned text, then brief notes (see step 6) |
+| **Review** | "check / review this for AI tells" | Findings only, no rewrite |
+| **Self-check** | Your own draft for other readers | Nothing extra: apply fixes silently (see the end of this file) |
 
-1. **Get the text.** From the user's message, a file, or your own draft. Note the genre and audience (email, exec update, doc, Slack message, article). Register should match genre; an exec update and a Slack reply want different things.
-2. **Scan.** Run `scripts/scan.py` from this skill's folder for a quick first pass over vocabulary and mechanical tells:
+## Rewrite workflow
+
+1. **Read the text and its context.** Note genre and audience (exec update, Slack reply, doc, article). Register should fit; a casual "let me know if you have questions" in a Slack post is normal, not slop.
+2. **Scan** if the text is longer than a couple of paragraphs and you can run code. Use `scripts/scan.py` in this skill's folder:
    ```bash
-   python3 <skill-dir>/scripts/scan.py <file>        # or pipe text on stdin; --all lists every em dash and curly quote
+   python3 <skill-dir>/scripts/scan.py draft.md
+   python3 <skill-dir>/scripts/scan.py <<'EOF'
+   ...text from the conversation...
+   EOF
    ```
-   It only catches word- and punctuation-level patterns, chatbot citation artefacts, and placeholders. Then read the text yourself against `references/patterns.md` for the structural ones (inflated significance, superficial analysis, formulaic conclusions, rule of three, vague association) that a regex can't judge.
-3. **Weigh by density, not single hits.** One "crucial" means nothing. Five tells in a paragraph means rewrite the paragraph, not five words. Prioritise the **strong** tells in the reference (marked ★).
-4. **Rewrite.** Apply the fixes below. Keep every fact, figure, name, caveat, and commitment from the original. Keep the author's voice where it isn't slop (their jargon, their humour, British/American spelling).
-5. **Return.** By default give the cleaned text, then a short list of the main changes grouped by pattern (not every word). If the user asked only for a review, list findings with the offending phrase quoted and a suggested fix, and don't rewrite. If you had to cut a claim because nothing concrete backed it, say so, so the author can add the real fact.
+   It flags vocabulary, punctuation, placeholders and chatbot citation residue. It can't judge structure, so read the text yourself too. For which parts of `references/patterns.md` to read, see "Reference map" below.
+3. **Judge by information and density.** One "crucial" means nothing. Five tells in a paragraph mean the paragraph needs rewriting, not five word swaps. Prioritise tells marked ★ in the reference.
+4. **Restructure as well as reword.**
+   - Open with the point. Cut throat-clearing openers ("This week marked a pivotal milestone…") and closing restatements ("In summary…", "Moving forward…").
+   - Replace or cut each empty phrase, as in "The idea" above.
+   - Keep every fact, figure, name, date, caveat and commitment. Keep the author's voice where it isn't slop: their jargon, humour, and British or American spelling.
+   - Expect the result to be noticeably shorter. Shortness isn't the goal; it's what happens when filler goes.
+5. **Check your own rewrite.** You produce slop too, especially when rewriting.
+   - Re-run the scanner on the rewrite if you used it, and compare.
+   - Reread for tics you may have added: em dashes, lists of three, "not X but Y" or "Y rather than X", bold-label bullets, strings of same-length sentences.
+   - Confirm every fact from step 4 survived.
+   - If the rewrite is about as long as the original with the same structure, you probably only reworded. Do it again.
+6. **Return** the cleaned text first. Then add a few lines at most: the main kinds of change, and any claim you cut or flagged for lack of a concrete fact. Skip the notes if the user only wants the text.
 
-## Core fixes (cheat sheet)
+**Review mode:** list findings most important first. Quote each offending phrase, name the pattern, and suggest a fix. Don't rewrite unless asked.
 
-| Tell | Instead |
+## Examples
+
+**Puffed-up description.** Before:
+
+> Founded in 2011, Brightwater Analytics has played a pivotal role in the evolving landscape of supply-chain software, serving as a testament to the power of data-driven innovation. The company boasts a diverse team and has been featured in leading industry publications, highlighting its growing influence. Not just a software vendor, Brightwater is a strategic partner for its clients, fostering collaboration, transparency, and efficiency. In summary, Brightwater continues to shape conversations about the future of logistics.
+
+After:
+
+> Brightwater Analytics makes supply-chain software. It was founded in 2011.
+
+Notes: cut "pivotal role", "testament", "diverse team", "strategic partner" and "shape conversations" because nothing concrete backs them. "Featured in leading industry publications" needs names and what they said. If you have customers, numbers or products, add them.
+
+**Status update.** Before:
+
+> Quick update on the migration! 🚀 This week marked a pivotal milestone for the team. We successfully completed the database cutover, underscoring our commitment to delivering robust, scalable, and secure infrastructure. It's important to note that a few minor issues surfaced, but the team tackled them swiftly, ensuring minimal disruption. Moving forward, we'll continue to prioritize stability and performance. Let me know if you have any questions!
+
+After:
+
+> Migration update: the database cutover finished this week. A few minor issues came up and are fixed. Next we're working on stability and performance. Shout if you have questions.
+
+Notes: say which issues if readers were affected. "Stability and performance" is vague; name next week's actual task if there is one.
+
+## Quick reference
+
+| You see | Ask |
 |---|---|
-| "serves as / stands as / represents / functions as a" | "is" |
-| "boasts / features / offers / maintains" (meaning *has*) | "has" |
-| "plays a pivotal/crucial/key role in" | say what it actually does |
-| "is a testament to / underscores the importance of / highlights its significance" | delete, or state the evidence plainly |
-| Sentence ending ", highlighting/underscoring/reflecting/ensuring/fostering …" | cut the tail, or make it its own sentence with a real claim and source |
-| "not just X, but Y" / "It's not X, it's Y" / "Y rather than X" | say Y. Only contrast with X if a reader actually believes X |
-| Lists of three adjectives or phrases | keep the one or two that are true and matter |
-| "associated with / connected to / in connection with / ventured into X as" | the actual relationship: "was CEO of", "funded", "wrote", "was a candidate" |
-| "has been featured in national media outlets / has received independent coverage" | say what the coverage said, or drop it |
-| "records/databases/his profile identify him as" | state the fact, cite the source |
-| "has shaped discussions about X, Y, and Z" | delete, or name who changed what |
-| "Experts argue / observers note / described in scholarship / several sources" | name the source, or drop the attribution |
-| "Despite its X, it faces challenges… Despite these challenges…" | list the specific problems, no uplifting wrap-up |
-| "In summary / In conclusion / Overall," + restatement | delete; end on the last real point |
-| "While details are limited… based on available information… should be treated as… rather than…" | say what is known; flag a genuine gap once, briefly |
-| "It's important to note that" | delete the preamble, keep the note |
-| "Certainly! / Great question / I hope this helps / Let me know if…" | delete |
-| `[Placeholder]`, `2026-xx-xx`, `INSERT_URL_HERE`, `example.com/source1`, `(If available)` | fill with the real value or flag to the user. Never ship |
-| Tool residue: `oaicite`, `citeturn0search0`, `[cite: 3]`, `(start_span)`, `【85†L261】`, `[web:1]`, `:::writing{…}`, `?utm_source=chatgpt.com` | remove; check the claim it was attached to |
-| "ensured compliance with… while preserving the original meaning" (change notes, commits) | say what actually changed |
-| Writer-facing notes: "Delete this before submitting", "Reviewer note: this draft is neutral and well-sourced" | delete |
-| Bold sprinkled through prose; bold-label bullet lists; emoji headings | plain prose; bold only for true warnings or UI labels |
-| Title Case Headings; an H1 repeating the title; headings with nothing under them but more headings | sentence case; drop the redundant ones |
-| Tiny 3-row tables | a sentence |
-| Em dashes everywhere (spaced " — ") | commas, colons, parentheses, or two sentences. Keep the odd one where it's the best mark |
-| "utilise, commence, endeavour, facilitate, passed away" | "use, start, try, help, died" |
+| "serves as / stands as / represents" (meaning *is*); "boasts / features / offers" (meaning *has*) | Would "is" or "has" do? |
+| "pivotal role", "testament to", "underscores the importance", "marks a shift", "shaped discussions about" | What actually happened? Say that, or cut it. |
+| A clause tacked on the end: ", highlighting / reflecting / ensuring / fostering…" | Does the tail add a fact? Usually cut it. |
+| "associated with", "connected to", "in connection with" | What is the real relationship ("was CEO of", "funded")? |
+| "featured in leading outlets", "experts say", "several sources", "records identify him as" | Who, and what did they actually say? |
+| "Not just X, but Y"; "It's not X, it's Y"; "Y rather than X" | Does anyone believe X? If not, just say Y. |
+| Three adjectives or phrases in a row | Which are true and worth keeping? |
+| "Despite its X, it faces challenges… Despite these challenges…" | What are the specific problems? Drop the hopeful wrap-up. |
+| "While details are limited…", "It's important to note…", "should be treated as… rather than…" | Is there a real gap the reader needs to know? Say it once, plainly. |
+| "Certainly!", "I hope this helps", notes to the writer, `[placeholders]`, `2025-XX-XX`, tool residue (`oaicite`, `[cite: 3]`, `utm_source=chatgpt.com`) | Remove. Fill or flag placeholders; never ship them. |
+| Change notes: "improved clarity and neutrality while preserving the original meaning" | What actually changed? |
+| Bold through prose, "**Label:** text" bullets, emoji headings, Title Case, tiny tables, Markdown where it won't render | Would plain prose and sentence case read better? |
+| Em dashes everywhere | Would a comma, colon, brackets or full stop do? Keep the occasional one. |
+| "utilise", "commence", "facilitate", "passed away" | "use", "start", "help", "died" |
+
+## Reference map
+
+`references/patterns.md` (about 8K tokens) is the full catalogue. Read only the sections you need:
+
+| Situation | Read |
+|---|---|
+| Any rewrite or review | §1–4: content, language, style, chatbot talk |
+| Text pasted from a chatbot, or with links and references | add §5–6: tool artefacts, citations |
+| Change notes, commit messages, PR descriptions, thread replies | add §7: process talk and comments |
+| Older text, or output from cheap legacy models | add §8: historical indicators |
+| Asked whether something *is* AI-written | §9–11: unreliable signs, human signs, detection caveats |
 
 ## Don't over-correct
 
-Wikipedia lists these as **unreliable** signs. Don't "fix" them for their own sake:
-
+Wikipedia lists these as **unreliable** signs. Leave them alone unless they fail the "does this tell the reader anything?" test:
 - Good grammar, formal register, or long words in a formal genre.
 - A mix of casual and formal tone.
-- Occasional transition words (Additionally, However, Notably).
-- A single em dash, a single triad, a single "however". Rhythm needs some of these.
-- Curly quotes, if the destination (Word, Google Docs, published copy) uses them anyway.
+- Occasional transitions (Additionally, However, Notably).
+- A single em dash, triad or "however". Prose needs some rhythm.
+- Curly quotes where the destination uses them anyway (Word, Google Docs, published copy).
 
-Also avoid trading one tic for another. Wikipedia notes that newer models, trained away from em dashes, now overuse commas, full stops, and uniform 8–20-word sentences, with words like *clearer, practical, steady, quietly, matters, leverage, foster*. Vary sentence length. Don't chop everything into short declaratives.
+Don't trade one tic for another. Newer models trained away from em dashes now overuse commas, full stops and uniform 8–20-word sentences, with words like *clearer, practical, steady, quietly, matters, leverage, foster*. Vary sentence length.
 
-## Checking your own writing
+The goal is clearer writing. Don't promise that a rewrite will pass AI detectors: they're unreliable in both directions.
 
-Before handing over prose for other people (status updates, emails, docs, PR descriptions), run a quick self-pass: scanner, then the strong tells. The article singles out two Claude habits: a July 2026 study found Claude the only current model using more em dashes than professional writers, and Claude defaults to Markdown even where it won't render. Other common ones in Claude's output: "not X but Y" / "Y rather than X" framing, rule-of-three lists, bold-label bullets, and closing summaries that repeat the body.
+## Self-check mode (your own drafts)
+
+For your own drafts meant for other readers (emails, posts, docs, status updates, PR descriptions), keep it light and invisible:
+- Don't load `references/patterns.md` and don't mention the check. Use "The idea", the quick reference and a reread.
+- Run the scanner only on long deliverables (roughly 300+ words) and only if you can run code.
+- Watch for your own habits. A July 2026 study found Claude the only current model using more em dashes than professional writers, and Claude defaults to Markdown even where it won't render. Also watch for "not X but Y" and "Y rather than X" framing, lists of three, bold-label bullets, and closing summaries that repeat the body.
