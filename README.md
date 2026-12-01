@@ -27,7 +27,7 @@ It also lists the signs Wikipedia says are **not** reliable, so it doesn't overc
 **Claude Code** (personal, all projects):
 
 ```bash
-git clone https://github.com/seanfleming2/unslop ~/.claude/skills/redraft
+git clone https://github.com/seanfleming2/redraft ~/.claude/skills/redraft
 ```
 
 Or clone it into a project's `.claude/skills/redraft` to share it with that repo.
