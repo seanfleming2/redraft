@@ -34,6 +34,17 @@ Or clone it into a project's `.claude/skills/redraft` to share it with that repo
 
 **Claude.ai:** download the repo as a ZIP (Code → Download ZIP), then upload it under **Customize → Skills**. Where skills live depends on your version: in some, they're inside **Plugins** instead.
 
+## Updating
+
+Your copy doesn't update itself. To get the latest version:
+
+- **Claude Code:** `git -C ~/.claude/skills/redraft pull`
+- **Claude.ai:** download the new ZIP, delete the old skill, and upload the new one.
+
+Before an edit or review, the skill tries once per conversation to check GitHub for a newer version. If there is one, it uses the latest pattern catalogue and tells you an update is out. If it can't reach GitHub (web access is off, or your plan blocks it), it uses its own copy and says nothing, unless that copy is more than 60 days old. Ask "is redraft up to date?" to run the check and see what happened. Claude Code may ask your permission for the fetch the first time.
+
+If you change the skill, update `Skill version` near the top of `SKILL.md`: the date, with `.2`, `.3` and so on for another release the same day. The update check and the feedback links both read it. If you fork it, change the GitHub URLs in the "Staying current" section of `SKILL.md` too.
+
 ## Use
 
 Ask in plain words: "redraft this", "make this sound more human", "unslop this", "de-AI this draft", "make this sound less like ChatGPT", or "review this for AI tells". In Claude Code you can also type `/redraft`.
@@ -62,7 +73,7 @@ If you fork the skill, run `feedback/create_feedback_form.gs` in [Google Apps Sc
 
 | File | What it is |
 |---|---|
-| `SKILL.md` | The core test, modes, workflow with a self-check step, before/after examples, quick reference, and over-correction warnings |
+| `SKILL.md` | The core test, modes, workflows, before/after examples, quick reference, over-correction warnings, update check and feedback links |
 | `references/patterns.md` | Full catalogue adapted from the Wikipedia guide |
 | `scripts/scan.py` | Regex scanner (Python 3, no dependencies) |
 | `feedback/create_feedback_form.gs` | Apps Script that builds the feedback form and its responses Sheet |
