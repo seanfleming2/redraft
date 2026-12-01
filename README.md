@@ -43,7 +43,13 @@ Your copy doesn't update itself. To get the latest version:
 
 Before an edit or review, the skill tries once per conversation to check GitHub for a newer version. If there is one, it uses the latest pattern catalogue and tells you an update is out. If it can't reach GitHub (web access is off, or your plan blocks it), it uses its own copy and says nothing, unless that copy is more than 60 days old. Ask "is redraft up to date?" to run the check and see what happened. Claude Code may ask your permission for the fetch the first time.
 
-If you change the skill, update `Skill version` near the top of `SKILL.md`: the date, with `.2`, `.3` and so on for another release the same day. The update check and the feedback links both read it. If you fork it, change the GitHub URLs in the "Staying current" section of `SKILL.md` too.
+`Skill version` near the top of `SKILL.md` is the date, with `.2`, `.3` and so on for another release the same day. The update check and the feedback links both read it. A pre-commit hook in `.githooks/` bumps it automatically whenever a commit changes `SKILL.md`, `references/` or `scripts/`, unless the commit already changes the version. Turn the hook on once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+If you fork the skill, change the GitHub URLs in the "Staying current" section of `SKILL.md` too.
 
 ## Use
 
@@ -77,6 +83,7 @@ If you fork the skill, run `feedback/create_feedback_form.gs` in [Google Apps Sc
 | `references/patterns.md` | Full catalogue adapted from the Wikipedia guide |
 | `scripts/scan.py` | Regex scanner (Python 3, no dependencies) |
 | `feedback/create_feedback_form.gs` | Apps Script that builds the feedback form and its responses Sheet |
+| `.githooks/pre-commit` | Bumps `Skill version` on commits that change the skill |
 
 ## Licence and attribution
 
