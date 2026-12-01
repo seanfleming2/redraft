@@ -1,4 +1,4 @@
-# unslop
+# redraft
 
 A Claude skill that rewrites text so it stops reading as AI-generated.
 
@@ -27,16 +27,16 @@ It also lists the signs Wikipedia says are **not** reliable, so it doesn't overc
 **Claude Code** (personal, all projects):
 
 ```bash
-git clone https://github.com/seanfleming2/unslop ~/.claude/skills/unslop
+git clone https://github.com/seanfleming2/unslop ~/.claude/skills/redraft
 ```
 
-Or clone it into a project's `.claude/skills/unslop` to share it with that repo.
+Or clone it into a project's `.claude/skills/redraft` to share it with that repo.
 
 **Claude.ai:** download the repo as a ZIP (Code → Download ZIP), then upload it under **Customize → Skills**. Where skills live depends on your version: in some, they're inside **Plugins** instead.
 
 ## Use
 
-Ask in plain words: "unslop this", "de-AI this draft", "make this sound less like ChatGPT", or "review this for AI tells". In Claude Code you can also type `/unslop`.
+Ask in plain words: "redraft this", "unslop this", "de-AI this draft", "make this sound less like ChatGPT", or "review this for AI tells". In Claude Code you can also type `/redraft`.
 
 It has three modes:
 - **Rewrite** (default) returns the cleaned text plus brief notes on what changed and which claims need a real fact.

@@ -1,9 +1,9 @@
 ---
-name: unslop
-description: Rewrite or review writing so it stops sounding AI-generated, using the tells catalogued in Wikipedia's "Signs of AI writing" guide. Use when the user says "unslop", "de-AI", "humanise/humanize this", "make this sound less like ChatGPT/AI", "remove the AI tells", or asks to review a draft, email, doc, post or update for AI-sounding writing. Also apply it silently and lightly to your own longer drafts meant for other people (emails, posts, docs, status updates).
+name: redraft
+description: Rewrite or review writing so it stops sounding AI-generated, using the tells catalogued in Wikipedia's "Signs of AI writing" guide. Use when the user says "redraft", "unslop", "de-AI", "humanise/humanize this", "make this sound less like ChatGPT/AI", "remove the AI tells", or asks to review a draft, email, doc, post or update for AI-sounding writing. Also apply it silently and lightly to your own longer drafts meant for other people (emails, posts, docs, status updates).
 ---
 
-# Unslop
+# Redraft
 
 Turn generated-sounding prose into plain, specific writing a person would put their name to.
 
@@ -24,7 +24,7 @@ The patterns below and in `references/patterns.md` are examples of phrases that 
 
 | Mode | When | Output |
 |---|---|---|
-| **Rewrite** (default) | "unslop this", "make it sound less AI" | The cleaned text, brief notes (see step 6), and a rating link |
+| **Rewrite** (default) | "redraft this", "unslop this", "make it sound less AI" | The cleaned text, brief notes (see step 6), and a rating link |
 | **Review** | "check / review this for AI tells" | Findings only, no rewrite, and a rating link |
 | **Self-check** | Your own draft for other readers | Nothing extra: apply fixes silently (see the end of this file) |
 
