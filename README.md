@@ -32,7 +32,7 @@ git clone https://github.com/seanfleming2/unslop ~/.claude/skills/unslop
 
 Or clone it into a project's `.claude/skills/unslop` to share it with that repo.
 
-**Claude.ai:** download the repo as a ZIP (Code → Download ZIP) and upload it under Settings → Capabilities → Skills.
+**Claude.ai:** download the repo as a ZIP (Code → Download ZIP), then upload it under **Customize → Skills**. Where skills live depends on your version: in some, they're inside **Plugins** instead.
 
 ## Use
 
