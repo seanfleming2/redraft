@@ -1,0 +1,61 @@
+# unslop
+
+A Claude skill that rewrites text so it stops reading as AI-generated.
+
+It checks writing against Wikipedia's field guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), plus its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages, then fixes what it finds. The guide is maintained by WikiProject AI Cleanup from real examples. The skill adapts it from Wikipedia articles to everyday writing: emails, status updates, docs, PR descriptions, Slack posts.
+
+The rule behind the guide: LLMs swap specific facts for generic, flattering ones. So the skill doesn't just trade banned words for synonyms. It replaces vague claims with the concrete fact, or cuts them, and never invents facts to fill the gap.
+
+## What it catches
+
+- Inflated significance ("serves as a testament to", "a pivotal moment", "reflects broader trends")
+- "-ing" tails that add empty commentary (", highlighting its importance")
+- Vague links ("associated with", "in connection with") instead of the real relationship
+- Name-dropping coverage instead of saying what sources said
+- AI vocabulary, broken down by model era (delve, tapestry, underscore… through 2026's leverage, multifaceted, quietly)
+- "Not just X, but Y", "not X, but Y", "Y rather than X"; rule-of-three padding
+- Hedging disclaimers ("While details are limited…", "should be treated as… rather than…")
+- Chatbot chatter, placeholders (`[Your Name]`, `2025-XX-XX`) and writer-facing notes left in the text
+- Citation residue from ChatGPT, Gemini, Grok, DeepSeek and Perplexity (`oaicite`, `[cite: 3]`, `【85†L261】`, `utm_source=chatgpt.com`…)
+- Formatting habits: Markdown where it doesn't render, bold-label bullets, emoji headings, Title Case, em dashes
+- Canned change notes ("improved clarity and neutrality while preserving the original meaning")
+
+It also lists the signs Wikipedia says are **not** reliable, so it doesn't overcorrect good prose.
+
+## Install
+
+**Claude Code** (personal, all projects):
+
+```bash
+git clone https://github.com/seanfleming2/unslop ~/.claude/skills/unslop
+```
+
+Or clone it into a project's `.claude/skills/unslop` to share it with that repo.
+
+**Claude.ai:** download the repo as a ZIP (Code → Download ZIP) and upload it under Settings → Capabilities → Skills.
+
+## Use
+
+Ask in plain words: "unslop this", "de-AI this draft", "make this sound less like ChatGPT", or "review this for AI tells". In Claude Code you can also type `/unslop`.
+
+The scanner works on its own too:
+
+```bash
+python3 scripts/scan.py draft.md          # or: pbpaste | python3 scripts/scan.py
+```
+
+It prints hits per 100 words by category and the line of each one. It only catches word- and punctuation-level patterns; structural tells need a read against `references/patterns.md`. Treat hits as places to look, not verdicts.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `SKILL.md` | Workflow, cheat sheet of tell → fix, and over-correction warnings |
+| `references/patterns.md` | Full catalogue adapted from the Wikipedia guide |
+| `scripts/scan.py` | Regex scanner (Python 3, no dependencies) |
+
+## Licence and attribution
+
+The pattern catalogue is adapted from [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) and its subpages by Wikipedia contributors, read on 1 December 2026, and used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This repository is shared under the same licence (see `LICENSE`). Changes from the source: condensed, reorganised, and generalised from Wikipedia editing to general writing, with fixes and a scanner added.
+
+The guide changes often as models change. Re-read the source now and then and update the word lists.
