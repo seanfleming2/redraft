@@ -4,7 +4,7 @@ A Claude skill that rewrites text so it stops reading as AI-generated.
 
 It checks writing against Wikipedia's field guide [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), plus its [Style](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Style) and [Markup](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing/Markup) subpages, then fixes what it finds. The guide is maintained by WikiProject AI Cleanup from real examples. The skill adapts it from Wikipedia articles to everyday writing: emails, status updates, docs, PR descriptions, Slack posts.
 
-The rule behind the guide: LLMs swap specific facts for generic, flattering ones. So the skill doesn't just trade banned words for synonyms. It replaces vague claims with the concrete fact, or cuts them, and never invents facts to fill the gap.
+By default it makes a light edit: your draft comes back with the same structure and claims, minus the tells. If you ask for a full redraft, it goes further. The rule behind the guide is that LLMs swap specific facts for generic, flattering ones, so a full redraft replaces vague claims with the concrete fact or cuts them. It never invents facts to fill the gap.
 
 ## What it catches
 
@@ -36,10 +36,11 @@ Or clone it into a project's `.claude/skills/redraft` to share it with that repo
 
 ## Use
 
-Ask in plain words: "redraft this", "unslop this", "de-AI this draft", "make this sound less like ChatGPT", or "review this for AI tells". In Claude Code you can also type `/redraft`.
+Ask in plain words: "redraft this", "make this sound more human", "unslop this", "de-AI this draft", "make this sound less like ChatGPT", or "review this for AI tells". In Claude Code you can also type `/redraft`.
 
-It has three modes:
-- **Rewrite** (default) returns the cleaned text plus brief notes on what changed and which claims need a real fact.
+It has four modes:
+- **Light edit** (default) keeps your structure, length and claims, and only removes what makes the text sound generated: AI vocabulary, stock phrases, chatbot chatter, formatting habits and robotic rhythm.
+- **Full redraft** (ask for "a full redraft" or to "tighten this up") restructures the text, replaces vague claims with the concrete fact or cuts them, and notes which claims need a real number or name.
 - **Review** lists the problems with suggested fixes and leaves the text alone.
 - **Self-check** runs quietly on Claude's own longer drafts for other readers, without loading the full catalogue.
 
@@ -53,7 +54,7 @@ It prints hits per 100 words by category and the line of each one. It only catch
 
 ## Feedback
 
-[Rate a result](https://docs.google.com/forms/d/e/1FAIpQLSdyuSR6CxbQHNNjDwCQUAWkmzMAFXRJRdbpwfIbPNRP1ED6rg/viewform). It's anonymous and takes under a minute. The skill offers a pre-filled version of this link after rewrites and reviews, and when you push back on its work. It never includes your text.
+[Rate a result](https://docs.google.com/forms/d/e/1FAIpQLSdyuSR6CxbQHNNjDwCQUAWkmzMAFXRJRdbpwfIbPNRP1ED6rg/viewform). It's anonymous and takes under a minute. The skill offers a pre-filled version of this link after edits, redrafts and reviews, and when you push back on its work. It never includes your text.
 
 If you fork the skill, run `feedback/create_feedback_form.gs` in [Google Apps Script](https://script.google.com) to make your own form. Then replace the form URL and `entry.` IDs in the Feedback section of `SKILL.md`.
 

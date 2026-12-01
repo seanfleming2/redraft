@@ -1,36 +1,51 @@
 ---
 name: redraft
-description: Rewrite or review writing so it stops sounding AI-generated, using the tells catalogued in Wikipedia's "Signs of AI writing" guide. Use when the user says "redraft", "unslop", "de-AI", "humanise/humanize this", "make this sound less like ChatGPT/AI", "remove the AI tells", or asks to review a draft, email, doc, post or update for AI-sounding writing. Also apply it silently and lightly to your own longer drafts meant for other people (emails, posts, docs, status updates).
+description: Rewrite or review writing so it stops sounding AI-generated, using the tells catalogued in Wikipedia's "Signs of AI writing" guide. By default a light edit that keeps the author's content and structure; a full redraft that cuts filler and restructures only when asked. Use when the user says "redraft", "unslop", "de-AI", "humanise/humanize this", "make this sound less like ChatGPT/AI", "remove the AI tells", or asks to review a draft, email, doc, post or update for AI-sounding writing. Also apply it silently and lightly to your own longer drafts meant for other people (emails, posts, docs, status updates).
 ---
 
 # Redraft
 
-Turn generated-sounding prose into plain, specific writing a person would put their name to.
+Make writing that sounds AI-generated read like a person wrote it.
 
 Skill version: 2026-12-01 (used in feedback links).
 
 ## The idea
 
-LLMs regress to the mean. They swap a specific, unusual fact for a generic, flattering one: "invented the first train-coupling device" becomes "a revolutionary titan of industry." Nearly every AI tell is a symptom of that, so the fix is never to trade flagged words for synonyms ("pivotal" for "key"). Wikipedia warns that patching surface signs only makes slop harder to spot.
+The default is a **light edit**: change how the text sounds, not what it says. The author's structure, length and claims stay. Only the tells go: AI vocabulary, stock phrases, chatbot chatter, formatting habits and robotic rhythm. Most people asking for this want their own draft back, sounding human. They don't want a different, shorter document.
 
-For each phrase, ask: **does this tell the reader anything?**
+A **full redraft** goes further, and only when asked. LLMs regress to the mean: they swap a specific fact for a generic, flattering one, so "invented the first train-coupling device" becomes "a revolutionary titan of industry." A full redraft tests each phrase: **does this tell the reader anything?**
 - If it does, say it plainly and concretely: the actual fact, number, name, or example.
 - If it doesn't, cut it.
-- Never invent a fact to fill the gap. Use only what's in the text or what the user gives you. When you cut a claim for lack of substance, tell the author so they can supply the real fact.
+- Never invent a fact to fill the gap. When you cut a claim for lack of substance, tell the author so they can supply the real fact.
 
-The patterns below and in `references/patterns.md` are examples of phrases that usually fail that test, not a blacklist. An unlisted phrase can be filler, and a listed word can be the right one ("a crucial bug fix" may be literally true).
+In both modes, never add facts, and treat the patterns below and in `references/patterns.md` as examples, not a blacklist. An unlisted phrase can be a tell, and a listed word can be the right one ("a crucial bug fix" may be literally true).
 
-## Three modes
+## Modes
 
 | Mode | When | Output |
 |---|---|---|
-| **Rewrite** (default) | "redraft this", "unslop this", "make it sound less AI" | The cleaned text, brief notes (see step 6), and a rating link |
+| **Light edit** (default) | "redraft this", "unslop this", "make it sound more human / less AI" | The edited text, a one-line note at most, and a rating link |
+| **Full redraft** | "full redraft", "redraft this properly", "tighten this up", "cut this down", or a yes to your offer of one | The rewritten text, brief notes on what was cut, and a rating link |
 | **Review** | "check / review this for AI tells" | Findings only, no rewrite, and a rating link |
 | **Self-check** | Your own draft for other readers | Nothing extra: apply fixes silently (see the end of this file) |
 
-## Rewrite workflow
+## Light edit workflow
 
-1. **Read the text and its context.** Note genre and audience (exec update, Slack reply, doc, article). Register should fit; a casual "let me know if you have questions" in a Slack post is normal, not slop.
+1. **Read the text and its context.** Note genre and audience (exec update, Slack reply, doc, article). Register should fit; a casual "let me know if you have questions" in a Slack post is normal, not a tell.
+2. **Scan** if the text is longer than a couple of paragraphs and you can run code (see step 2 of the full redraft for the command).
+3. **Fix what makes it sound generated:**
+   - AI vocabulary and inflated phrasing: say the same thing in ordinary words ("serves as" → "is", "utilise" → "use", "a pivotal milestone" → "a big step" or just the event).
+   - Decorative tails and filler that carry no claim: ", underscoring our commitment to…", "It's important to note that", emoji, "Certainly!". Drop them.
+   - Formatting: bold through prose, bold-label bullets, emoji headings, Title Case, em dashes everywhere, Markdown where it won't render.
+   - Rhythm: break up runs of same-length sentences and reflexive lists of three.
+   - Remove placeholders and chatbot citation residue, and flag any placeholder that needs filling.
+4. **Leave the rest alone.** Keep the order, the paragraphs, roughly the length, and every claim, fact, caveat and commitment, including vague ones. Don't ask for missing numbers or names. Keep the author's voice: jargon, humour, and British or American spelling.
+5. **Check your edit.** Reread for tics you may have added (em dashes, "not X but Y", lists of three). Confirm the author would recognise it as their text with nothing missing.
+6. **Return** the edited text. Add one line at most on what changed, and only if it's useful. If the text is mostly empty claims, say so in that line and offer a full redraft. End with the rating line from "Feedback" below.
+
+## Full redraft workflow
+
+1. **Read the text and its context**, as in the light edit.
 2. **Scan** if the text is longer than a couple of paragraphs and you can run code. Use `scripts/scan.py` in this skill's folder:
    ```bash
    python3 <skill-dir>/scripts/scan.py draft.md
@@ -43,20 +58,34 @@ The patterns below and in `references/patterns.md` are examples of phrases that 
 4. **Restructure as well as reword.**
    - Open with the point. Cut throat-clearing openers ("This week marked a pivotal milestone…") and closing restatements ("In summary…", "Moving forward…").
    - Replace or cut each empty phrase, as in "The idea" above.
-   - Keep every fact, figure, name, date, caveat and commitment. Keep the author's voice where it isn't slop: their jargon, humour, and British or American spelling.
+   - Keep every fact, figure, name, date, caveat and commitment, and the author's voice where it isn't a tell.
    - Expect the result to be noticeably shorter. Shortness isn't the goal; it's what happens when filler goes.
-5. **Check your own rewrite.** You produce slop too, especially when rewriting.
+5. **Check your own rewrite.** You produce these tells too, especially when rewriting.
    - Re-run the scanner on the rewrite if you used it, and compare.
    - Reread for tics you may have added: em dashes, lists of three, "not X but Y" or "Y rather than X", bold-label bullets, strings of same-length sentences.
    - Confirm every fact from step 4 survived.
    - If the rewrite is about as long as the original with the same structure, you probably only reworded. Do it again.
-6. **Return** the cleaned text first. Then add a few lines at most: the main kinds of change, and any claim you cut or flagged for lack of a concrete fact. Skip the notes if the user only wants the text. End with the rating line from "Feedback" below.
+6. **Return** the rewritten text first. Then add a few lines at most: the main kinds of change, and any claim you cut or flagged for lack of a concrete fact. End with the rating line.
 
 **Review mode:** list findings most important first. Quote each offending phrase, name the pattern, and suggest a fix. Don't rewrite unless asked. End with the rating line.
 
 ## Examples
 
-**Puffed-up description.** Before:
+**Status update.** Before:
+
+> Quick update on the migration! 🚀 This week marked a pivotal milestone for the team. We successfully completed the database cutover, underscoring our commitment to delivering robust, scalable, and secure infrastructure. It's important to note that a few minor issues surfaced, but the team tackled them swiftly, ensuring minimal disruption. Moving forward, we'll continue to prioritize stability and performance. Let me know if you have any questions!
+
+Light edit:
+
+> Quick update on the migration: we finished the database cutover this week, which was a big step for the team. A few minor issues came up, but we fixed them quickly and there was very little disruption. Next we'll keep working on stability and performance. Let me know if you have any questions!
+
+Full redraft:
+
+> Migration update: the database cutover finished this week. A few minor issues came up and are fixed. Next we're working on stability and performance. Shout if you have questions.
+
+Notes (full redraft): say which issues if readers were affected. "Stability and performance" is vague; name next week's actual task if there is one.
+
+**Puffed-up description, full redraft.** Before:
 
 > Founded in 2011, Brightwater Analytics has played a pivotal role in the evolving landscape of supply-chain software, serving as a testament to the power of data-driven innovation. The company boasts a diverse team and has been featured in leading industry publications, highlighting its growing influence. Not just a software vendor, Brightwater is a strategic partner for its clients, fostering collaboration, transparency, and efficiency. In summary, Brightwater continues to shape conversations about the future of logistics.
 
@@ -66,17 +95,9 @@ After:
 
 Notes: cut "pivotal role", "testament", "diverse team", "strategic partner" and "shape conversations" because nothing concrete backs them. "Featured in leading industry publications" needs names and what they said. If you have customers, numbers or products, add them.
 
-**Status update.** Before:
-
-> Quick update on the migration! 🚀 This week marked a pivotal milestone for the team. We successfully completed the database cutover, underscoring our commitment to delivering robust, scalable, and secure infrastructure. It's important to note that a few minor issues surfaced, but the team tackled them swiftly, ensuring minimal disruption. Moving forward, we'll continue to prioritize stability and performance. Let me know if you have any questions!
-
-After:
-
-> Migration update: the database cutover finished this week. A few minor issues came up and are fixed. Next we're working on stability and performance. Shout if you have questions.
-
-Notes: say which issues if readers were affected. "Stability and performance" is vague; name next week's actual task if there is one.
-
 ## Quick reference
+
+In a light edit, use these to spot the tell, then say the same thing in plain words. In a full redraft, ask the question.
 
 | You see | Ask |
 |---|---|
@@ -132,7 +153,7 @@ For your own drafts meant for other readers (emails, posts, docs, status updates
 Ratings go to an anonymous Google Form, and the responses are used to improve this skill.
 
 **When to offer it:**
-- After a rewrite or review, end with one line, at most once per conversation: `How did this do? [Rate it](<link>) (anonymous, under a minute).`
+- After a light edit, full redraft or review, end with one line, at most once per conversation: `How did this do? [Rate it](<link>) (anonymous, under a minute).`
 - When the user pushes back on your work ("you changed the meaning", "that cut too much", "you missed X"), fix the problem first. Then offer the link with the matching problems already ticked, and say it helps improve the skill. These are the most useful responses, so offer the link even if you already showed the rating line. Offer it once per complaint.
 - Never in self-check mode.
 
@@ -147,7 +168,7 @@ then append `&<parameter>=<value>` for each field you can fill. Leave the rating
 | Field | Parameter | Values |
 |---|---|---|
 | Skill version | `entry.77314379` | `2026-12-01` |
-| Mode | `entry.871258942` | `Rewrite`, `Review`, `Not+sure` |
+| Mode | `entry.871258942` | `Rewrite` (light edit or full redraft), `Review`, `Not+sure` |
 | What went wrong (repeat the parameter for each) | `entry.921298164` | `Missed+obvious+AI+tells`, `Changed+writing+that+was+fine`, `Changed+the+meaning+or+dropped+a+fact`, `Added+something+that+wasn%27t+in+the+original`, `Introduced+new+AI-sounding+habits`, `Wrong+tone+for+the+audience`, `Cut+too+much`, `Didn%27t+cut+enough` |
 | Kind of writing | `entry.292974728` | `Email`, `Chat+message+%28Slack%2C+Teams%29`, `Status+update+or+report`, `Document+or+article`, `Social+post`, `PR+description+or+commit+message` |
 | What it should have done | `entry.1946946749` | A short description in general terms, URL-encoded |
